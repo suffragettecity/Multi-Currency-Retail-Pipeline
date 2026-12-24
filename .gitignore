@@ -1,2 +1,7 @@
 .env
 .venv/
+data/source/*
+data/landing/*
+!data/source/.gitkeep
+!data/landing/.gitkeep
+__pycache__/
