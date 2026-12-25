@@ -58,7 +58,7 @@ def main() -> None:
         rows = sheet.iter_rows(values_only=True)
         positions = find_positions(next(rows), sheet.title)
         for number, raw in enumerate(rows, start=2):
-            row = [raw[p] if p < len(raw) else None for p in position]
+            row = [raw[p] if p < len(raw) else None for p in positions]
             if all(v is None for v in row):
                 continue
             when = row[date_index]
@@ -72,7 +72,7 @@ def main() -> None:
                 handle = path_for(day).open("a", newline="", encoding="utf-8")
                 writer = csv.writer(handle)
                 if is_new:
-                    writer.writenow(HEADER)
+                    writer.writerow(HEADER)
                     days.add(day)
                 open_day = day
             writer.writerow([*row, sheet.title])
