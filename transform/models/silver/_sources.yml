@@ -1,0 +1,9 @@
+# tables dbt reads but does not create. Python loads them.
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: orders_raw
+        description: Order lines exactly as they arrived. All text.
+      - name: exchange_rates_raw
+        description: One JSON answer from the Frankfurter API per day.

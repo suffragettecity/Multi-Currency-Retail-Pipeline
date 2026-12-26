@@ -1,0 +1,53 @@
+# What each table is, and the rules it must pass.
+# "dbt build" stops when a rule is broken.
+models:
+  - name: stg_orders
+    description: One row per order line, typed, deduplicated and labelled.
+    columns:
+      - name: order_line_id
+        description: Unique ID built from the line's own values.
+        data_tests: [unique, not_null]
+      - name: invoice
+        data_tests: [not_null]
+      - name: stock_code
+        data_tests: [not_null]
+      - name: quantity
+        data_tests: [not_null]
+      - name: unit_price_gbp
+        data_tests: [not_null]
+      - name: order_date
+        data_tests: [not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: line_type
+        description: >
+          sale, cancellation (invoice starts with C), adjustment (invoice starts
+          with A) or zero_price. "unknown" is not allowed, so a new kind of row
+          fails the test instead of slipping into the revenue.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [sale, cancellation, adjustment, zero_price]
+      - name: is_guest
+        description: True when the order has no customer ID. Still a real sale.
+      - name: is_repeated_line
+        description: True for the 2nd, 3rd... identical line on one invoice.
+
+  - name: stg_exchange_rates
+    description: One row per day and currency. 1 GBP = rate units of quote_currency.
+    columns:
+      - name: rate_date
+        data_tests: [not_null]
+      - name: base_currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [GBP]
+      - name: quote_currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [USD, EUR, AED]
+      - name: rate
+        data_tests: [not_null]

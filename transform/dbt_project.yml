@@ -1,0 +1,14 @@
+name: retail_fx
+version: "1.0.0"
+profile: retail_fx
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  retail_fx:
+    silver:
+      +schema: silver
+      +materialized: table
+
