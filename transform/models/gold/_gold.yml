@@ -1,0 +1,93 @@
+# What each table is, and the rules it must pass.
+# "relationships" checks that every key in the fact exists in its dimension.
+models:
+  - name: fact_sales
+    description: One row per order line, with amounts in GBP, USD, EUR and AED.
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: country_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: country_key
+      - name: revenue_type
+        description: >
+          product_sale and product_return make up product revenue. non_product
+          is postage, fees, discounts and adjustments. zero_price is worth 0.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [product_sale, product_return, non_product, zero_price]
+      - name: amount_usd
+        data_tests: [not_null]
+      - name: amount_eur
+        data_tests: [not_null]
+      - name: amount_aed
+        data_tests: [not_null]
+
+  - name: fact_exchange_rate
+    description: One row per day and currency. 1 GBP = rate_from_gbp units.
+    columns:
+      - name: currency_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_key
+
+  - name: dim_date
+    description: One row per calendar day.
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_product
+    description: One row per product code.
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+
+  - name: dim_customer
+    description: One row per customer, plus one GUEST row.
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+
+  - name: dim_country
+    description: One row per country, with a tidy name.
+    columns:
+      - name: country_key
+        data_tests: [unique, not_null]
+
+  - name: dim_currency
+    description: The four reporting currencies.
+    columns:
+      - name: currency_key
+        data_tests: [unique, not_null]
+
+  - name: daily_sales
+    description: Product sales and returns per day and country.
