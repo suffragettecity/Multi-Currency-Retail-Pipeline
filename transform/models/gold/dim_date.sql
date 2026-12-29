@@ -6,7 +6,7 @@ with bounds as (
         least(o.first_day, r.first_day)             as first_day,
         greatest(o.last_day, r.last_day)            as last_day
     from (select min(order_date) as first_day, max(order_date) as last_day
-          from {{ ref('stg_order') }}) from o
+          from {{ ref('stg_orders') }}) as o
     cross join (select min(rate_date) as first_day, max(rate_date) as last_day
                 from {{ ref('stg_exchange_rates') }}) as r
         
