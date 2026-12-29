@@ -69,8 +69,8 @@ SELECT
         else 'unknown'
     END                                                        as line_type,
     customer_id is null                                        as is_guest,
-    -- Product codes start with 5 digits. Others are postage, fees and so on.
-    stock_code ~ '^[0-9]{5}'                                   as is_product,
+    -- Product codes start with 5 digits or DCGS. Others are postage, fees and so on.
+    stock_code ~ '^([0-9]{5}|DCGS)'                            as is_product,
     line_copy > 1                                              as is_repeated_line,
     batch_date,
     ingested_at
