@@ -7,7 +7,7 @@ WITH rates AS (
         rate_date, 
         MAX(rate) FILTER (WHERE quote_currency = 'USD') AS usd,
         MAX(rate) FILTER (WHERE quote_currency = 'EUR') AS eur,
-        MAX(rate) FILTER (WHERE quote_currency = 'AED') AS aed,
+        MAX(rate) FILTER (WHERE quote_currency = 'AED') AS aed
     from {{ ref('stg_exchange_rates') }}
     group by rate_date
 
