@@ -3,7 +3,7 @@
 WITH typed AS (
     SELECT 
         TRIM(invoice)                                   AS invoice,
-        UPPER(invoice)                                  AS stock_code,
+        UPPER(stock_code)                                  AS stock_code,
         NULLIF(TRIM(description), '')                   AS description,
         quantity::numeric::integer                      AS quantity,
         invoice_date::timestamp                         AS invoiced_at,
