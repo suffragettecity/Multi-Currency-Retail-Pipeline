@@ -12,7 +12,7 @@ DBT = "cd /opt/pipeline/transform && /home/airflow/pipeline-venv/bin/dbt build -
 
 with DAG(
     dag_id="retail_build_warehouse",
-    schedule="@daily",
+    schedule=[Asset("retail_bronze")],
     start_date=datetime(2009, 12, 1),  # dates from source
     catchup=False,
     max_active_runs=1, # two dbt runs at once will fight over the same tables
