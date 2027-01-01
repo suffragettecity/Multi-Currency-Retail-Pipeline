@@ -1,0 +1,28 @@
+# The dashboard. Docker Compose reads this file automatically, together with
+# compose.yml, so the usual commands start everything.
+services:
+  metabase:
+    image: metabase/metabase:v0.64.14
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+    ports:
+      # 127.0.0.1 means only your own computer can open it.
+      - "127.0.0.1:${METABASE_PORT:-3000}:3000"
+    environment:
+      # Where Metabase keeps its OWN settings: accounts, questions, dashboards.
+      # It shares Airflow's small PostgreSQL container, in a separate database.
+      # Your sales data is connected later, on the website.
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: airflow-db
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: airflow
+      MB_DB_PASS: airflow
+      JAVA_OPTS: "-Xmx768m"
+    healthcheck:
+      test: [ "CMD-SHELL", "curl --fail -I http://localhost:3000/api/health || exit 1" ]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
