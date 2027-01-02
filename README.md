@@ -139,6 +139,7 @@ Multi-Currency-Retail-Pipeline/
 ├── dags/
 |   ├── retail_build_warehouse.py
 |   └── retail_load_day.py
+├── docs/                    # images for documentation
 ├── ingestion/               # loads Bronze
 |   ├── check_bronze.py
 |   ├── load_orders.py
